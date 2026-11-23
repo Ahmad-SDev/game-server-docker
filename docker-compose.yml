@@ -1,0 +1,31 @@
+services:
+  minecraft:
+    build: ./minecraft
+    container_name: minecraft
+    restart: unless-stopped
+    environment:
+      EULA: "true"
+      MC_VERSION: "1.21.4"
+      MEMORY: "4G"
+    ports:
+      - "25565:25565"
+    volumes:
+      - minecraft-data:/data      # named volume keeps the image's non-root ownership
+    stop_grace_period: 60s        # let the world save before the container stops
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 5G              # heap + JVM overhead
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  minecraft-data:
