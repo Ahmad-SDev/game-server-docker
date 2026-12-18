@@ -1,10 +1,10 @@
 # game-server-docker
 
-Production-style Docker setup for game servers, based on how I run game hosting at MAHosting. Starts with **Minecraft (Paper)**.
+Docker setup for game servers, done the way I run them at MAHosting. Minecraft (Paper) is the first one.
 
-## Why it is built this way
+## Choices
 
-| Concern | How it is handled |
+| Area | What I did |
 |---|---|
 | Security | Runs as a non-root user, all Linux capabilities dropped, `no-new-privileges` |
 | Updates | Downloads the latest Paper build for `MC_VERSION` on start, removes old jars |
